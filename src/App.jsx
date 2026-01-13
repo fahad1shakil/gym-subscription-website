@@ -7,24 +7,22 @@ import ResultsChart from './components/ResultsChart/ResultsChart'
 import axios from 'axios'
 import MarksChart from './components/MarksChart/MarksChart'
 
-// promised 
+// fetch এর ক্ষেত্রে .json() করতে হয়
 const pricingPromise = fetch('pricingData.json').then(res => res.json());
 
-// charts axios
-const marksPromise = axios.get('marksData.json');
+// axios এর ক্ষেত্রে .data রিটার্ন করতে হবে
+// এখানে '/marksData.json' দেওয়া হলো যাতে এটি public ফোল্ডার থেকে ফাইলটি খুঁজে পায়
+const marksPromise = axios.get('/marksData.json').then(res => res.data);
 
 function App() {
 
   return (
     <>
-
       <header>
         <NavBar></NavBar>
-        {/* <DaisyNav></DaisyNav> */}
       </header>
       <main>
  
-        {/* daisyUI Loading Spinner*/}
         <Suspense               
         fallback={<span className="loading loading-spinner loading-lg"></span>}>
           <PricingOptions pricingPromise={pricingPromise}></PricingOptions>
@@ -34,7 +32,7 @@ function App() {
           <MarksChart marksPromise={marksPromise}></MarksChart>
         </Suspense>
 
-{/* charts */}
+        {/* charts */}
         <ResultsChart></ResultsChart>
 
       </main>
